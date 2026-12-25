@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Lichess</string>
+    <string name="title_activity_main">Lichess</string>
+    <string name="package_name">com.ludo.chess</string>
+    <string name="custom_url_scheme">com.ludo.chess</string>
+</resources>
