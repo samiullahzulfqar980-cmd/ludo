@@ -246,3 +246,7 @@ textarea.input { resize: vertical; min-height: 74px; font-family: ui-monospace, 
 .footer-note { color: var(--muted); font-size: 12.5px; text-align: center; padding: 26px 10px 6px; }
 .board-frame { width: 100%; max-width: min(92vw, 620px); margin: 0 auto; }
 @media (min-width: 900px) { .board-frame { max-width: 640px; } }
+
+/* ---------- AdSense display unit ---------- */
+.ad-slot { max-width: 970px; margin: 22px auto 4px; text-align: center; overflow: hidden; }
+.ad-slot ins.adsbygoogle { display: block; margin: 0 auto; }

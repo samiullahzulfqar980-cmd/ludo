@@ -8,6 +8,7 @@ import { LearnList, LessonDetail, WatchScreen } from './screens/Learn';
 import { MoreScreen, SettingsScreen } from './screens/More';
 import { PUZZLES, LESSONS } from './lib/data';
 import { useSettings } from './lib/store';
+import { AdSlot } from './components/AdSlot';
 import { initNative } from './lib/native';
 
 interface Route { path: string; params: URLSearchParams; segments: string[] }
@@ -113,6 +114,12 @@ export default function App() {
       </header>
 
       <main className="main">{content}</main>
+
+      {!path.startsWith('/game') && !path.startsWith('/analysis') && !puzzleId && (
+        <div style={{ maxWidth: 1140, margin: '0 auto', padding: '0 14px' }}>
+          <AdSlot />
+        </div>
+      )}
 
       <footer className="footer-note" style={{ paddingBottom: 20 }}>
         Lichess-style chess — play, puzzles, variants &amp; local Stockfish. Unofficial educational clone; engine GPLv3.
