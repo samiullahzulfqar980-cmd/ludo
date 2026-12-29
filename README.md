@@ -82,3 +82,27 @@ npm run deploy:hosting          # = npm run build && firebase deploy --only host
 > ⚠️ `firebase deploy --only hosting` replaces the current content of the
 > project's default Hosting site (`portfolio-7abbc.web.app`). Make sure that
 > is the site you intend to publish before deploying.
+
+### Custom domain `sami.com` (DNS)
+
+Firebase Hosting custom-domain verification for `sami.com` fails ACME
+HTTP challenges with `403 Forbidden` while the domain points at
+Cloudflare proxy IPs. In the DNS provider (Cloudflare) for `sami.com`:
+
+Add:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `199.36.158.100` (must be DNS-only / proxy OFF) |
+| TXT | `@` | `hosting-site=portfolio-7abbc` |
+
+Remove:
+
+| Type | Name | Value |
+| --- | --- | --- |
+| A | `@` | `104.26.10.8`, `104.26.11.8`, `172.67.73.104` |
+| AAAA | `@` | `2606:4700:20::681a:a08`, `2606:4700:20::681a:b08`, `2606:4700:20::ac43:4968` |
+
+After DNS propagation, Firebase Console → Hosting → `sami.com` verifies
+and provisions the certificate automatically. Custom domains are attached
+in the Firebase Console/API, not in `firebase.json`.
