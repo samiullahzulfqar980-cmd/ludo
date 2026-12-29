@@ -29,8 +29,11 @@ in `index.html` (so it runs after `initializeApp`) and pass it the existing
 
 ## Deployment (Vercel)
 
-Deployed in production at https://sami-chesscom.vercel.app/
-(Vercel project `sami-chess.com`, linked to this repo).
+This branch is NOT the production site for that domain: production on
+https://sami-chesscom.vercel.app/ (Vercel project `sami-chess.com`, linked
+to this repo) is the chess site, restored after the Ludo placeholder was
+temporarily promoted there. Pushes to this branch only create preview
+deployments on that project — do not promote them to production.
 
 That project builds with `npm install` + `npm run build` and serves
 `dist/`, so `package.json`/`build.mjs` provide a dependency-free build
