@@ -38,3 +38,29 @@ deployments on that project — do not promote them to production.
 That project builds with `npm install` + `npm run build` and serves
 `dist/`, so `package.json`/`build.mjs` provide a dependency-free build
 that copies `index.html` (Firebase snippet included) into `dist/`.
+
+## Firebase Hosting
+
+Project ID: `portfolio-7abbc` (`.firebaserc` default). Hosting is configured
+in `firebase.json` to serve the built site from `dist/`.
+
+`firebase-tools` is installed as a devDependency (v16), so no global install
+is required in this repo:
+
+```bash
+npm install            # installs firebase-tools locally
+npm run build          # copies index.html -> dist/
+npm run serve          # local Firebase Hosting emulator on http://127.0.0.1:5000
+```
+
+To deploy (requires your own Firebase login — not done in CI/sandbox):
+
+```bash
+npm install -g firebase-tools   # optional global install, as in the Firebase console steps
+firebase login
+npm run deploy:hosting          # = npm run build && firebase deploy --only hosting
+```
+
+> ⚠️ `firebase deploy --only hosting` replaces the current content of the
+> project's default Hosting site (`portfolio-7abbc.web.app`). Make sure that
+> is the site you intend to publish before deploying.
