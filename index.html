@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ludo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #f6f7fb;
+      color: #1a1d29;
+      text-align: center;
+      padding: 24px;
+    }
+    main { max-width: 560px; }
+    h1 { font-size: clamp(2.5rem, 8vw, 4rem); margin: 0 0 8px; }
+    p { margin: 0; color: #5b6072; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>🎲 Ludo</h1>
+    <p>Firebase is initialized on this page.<br />Game coming soon.</p>
+  </main>
+
+  <!-- Firebase: paste this at the bottom of <body>, before using any Firebase services -->
+  <script type="module">
+    // Import the functions you need from the SDKs you need
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration
+    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+    const firebaseConfig = {
+      apiKey: "AIzaSyCMpNybu4Kvn1aU1oKwkPE-ooIjeOA-0t0",
+      authDomain: "portfolio-7abbc.firebaseapp.com",
+      projectId: "portfolio-7abbc",
+      storageBucket: "portfolio-7abbc.firebasestorage.app",
+      messagingSenderId: "567693830717",
+      appId: "1:567693830717:web:ea46b36c27759487f85854",
+      measurementId: "G-801KSCBD1B"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
+  </script>
+</body>
+</html>
