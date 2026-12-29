@@ -53,6 +53,24 @@ npm run build          # copies index.html -> dist/
 npm run serve          # local Firebase Hosting emulator on http://127.0.0.1:5000
 ```
 
+### Project initialization (`firebase init` status)
+
+`firebase init` (Hosting) has already been applied to this repo root — its
+output files are committed, so re-running the interactive wizard is not
+needed:
+
+| `firebase init` prompt | This repo |
+| --- | --- |
+| Project | `portfolio-7abbc` (`.firebaserc` default) |
+| Public directory | `dist` (`firebase.json` → `hosting.public`; produced by `npm run build`) |
+| Single-page app rewrite | No (static page, `cleanUrls: true`) |
+| Emulators | Hosting on `127.0.0.1:5000` (`firebase.json` → `emulators.hosting`) |
+| GitHub Actions deploy | Not set up (optional) |
+
+The one interactive part that cannot be done here is the Google sign-in:
+run `firebase login` in a terminal on your own machine (it opens your
+browser). No credentials are stored in this repo or this environment.
+
 To deploy (requires your own Firebase login — not done in CI/sandbox):
 
 ```bash
