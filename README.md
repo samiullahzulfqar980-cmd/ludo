@@ -22,3 +22,12 @@ in `index.html` (so it runs after `initializeApp`) and pass it the existing
   // ... use services with `app` below this point ...
 </script>
 ```
+
+## Deployment (Vercel)
+
+Deployed in production at https://sami-chesscom.vercel.app/
+(Vercel project `sami-chess.com`, linked to this repo).
+
+That project builds with `npm install` + `npm run build` and serves
+`dist/`, so `package.json`/`build.mjs` provide a dependency-free build
+that copies `index.html` (Firebase snippet included) into `dist/`.
