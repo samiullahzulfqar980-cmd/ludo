@@ -6,6 +6,10 @@ The Firebase initialization snippet (Firebase JS SDK 13.5.1, app + Analytics)
 is in `index.html`, pasted at the bottom of the `<body>` tag — before any
 Firebase services are used — as shown in the Firebase console setup steps.
 
+
+Firebase project ID: `portfolio-7abbc` (also pinned as the default
+project in `.firebaserc` for Firebase CLI commands).
+
 No other Firebase services (Auth, Firestore, Storage, …) are used yet. When
 you add one, import it at the top of that same `<script type="module">` block
 in `index.html` (so it runs after `initializeApp`) and pass it the existing
